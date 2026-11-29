@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>J.A.R.V.I.S. — Personal AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="JARVIS home">
+        <span class="brand-mark">J</span>
+        <span><strong>J.A.R.V.I.S.</strong><small>PERSONAL AI SYSTEM</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="status"><i></i> SYSTEM READY</span>
+        <button id="settingsBtn" class="icon-btn" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="eyebrow">YOUR PERSONAL AI ASSISTANT</div>
+        <h1>Good to see you.</h1>
+        <p>I'm ready when you are. Ask me anything.</p>
+      </section>
+
+      <section class="chat-panel" aria-label="Chat">
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="welcome-card">
+            <div class="orb"><span></span></div>
+            <h2>How can I help?</h2>
+            <p>Start a conversation with JARVIS.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Explain a difficult topic in simple words.">Explain something</button>
+              <button class="suggestion" data-prompt="Help me plan my day.">Plan my day</button>
+              <button class="suggestion" data-prompt="Give me a useful Python practice problem.">Practice Python</button>
+            </div>
+          </div>
+        </div>
+        <form id="chatForm" class="composer">
+          <label class="attach-btn" for="imageInput" title="Attach an image">＋</label>
+          <input id="imageInput" type="file" accept="image/*" hidden>
+          <textarea id="promptInput" rows="1" placeholder="Message JARVIS..." aria-label="Message JARVIS"></textarea>
+          <button id="micBtn" class="icon-btn mic-btn" type="button" title="Voice input" aria-label="Voice input">🎙</button>
+          <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message">➤</button>
+        </form>
+        <div class="composer-note"><span id="voiceStatus">Enter to send · Shift + Enter for a new line</span><span id="imageName"></span></div>
+      </section>
+    </main>
+
+    <footer>J.A.R.V.I.S. · A personal learning project · Your data stays in this browser</footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-head">
+      <div><div class="eyebrow">CONFIGURATION</div><h2>System settings</h2></div>
+      <button class="icon-btn" aria-label="Close settings">✕</button>
+    </form>
+    <div class="settings-body">
+      <label for="apiKey">Gemini API key</label>
+      <input id="apiKey" type="password" placeholder="Paste your API key here" autocomplete="off">
+      <p class="hint">The key is saved only in this browser's local storage. Never put it in GitHub or share it. Anyone with access to this browser profile may be able to use it.</p>
+      <label for="modelSelect">AI model</label>
+      <select id="modelSelect">
+        <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+      </select>
+      <div class="settings-actions">
+        <button id="clearHistoryBtn" class="secondary-btn" type="button">Clear chat history</button>
+        <button id="saveSettingsBtn" class="send-btn" type="button">Save settings</button>
+      </div>
+      <p id="settingsStatus" class="hint" role="status"></p>
+    </div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
