@@ -154,7 +154,7 @@
       const model =
         localStorage.getItem(MODEL_KEY) ||
         modelSelect.value ||
-        "gemini-2.5-flash";
+        "gemini-3.5-flash-lite";
 
       const url =
         "https://generativelanguage.googleapis.com/v1beta/models/" +
